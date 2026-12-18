@@ -6,6 +6,14 @@
 [advisories]
 version = 2
 yanked = "deny"
+ignore = [
+  # basic-toml is unmaintained (no known vulnerability). It is reached only through
+  # uniffi_bindgen 0.29 -> askama 0.13 -> askama_derive, a proc-macro that reads askama's
+  # template config at compile time; it is not linked into the XCFramework or the
+  # bindgen binary. It goes away when uniffi moves past askama 0.13; revisit on the next
+  # uniffi bump (a uniffi bump regenerates the Swift bindings, so it is kept separate).
+  { id = "RUSTSEC-2026-0374", reason = "build-time-only proc-macro dependency of uniffi_bindgen; unmaintained, no vulnerability" },
+]
 
 [licenses]
 version = 2
