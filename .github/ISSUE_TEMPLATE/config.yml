@@ -1,0 +1,9 @@
+# 空の Issue を無効にし、アプリの報告と脆弱性をそれぞれの窓口へ案内する
+blank_issues_enabled: false
+contact_links:
+  - name: ClipySi app bugs and feature requests / アプリの不具合と要望
+    url: https://github.com/ClipySi/clipy-si-macos/issues/new/choose
+    about: History, paste, snippets, settings, and updates belong in the app repository. / アプリの動作に関する報告はこちらへ。
+  - name: Security vulnerability or reliable detection evasion / 脆弱性・確実な検出回避
+    url: https://github.com/ClipySi/clipy-si-core/security/advisories/new
+    about: Report privately. Please do not open a public issue. / 非公開で報告してください。

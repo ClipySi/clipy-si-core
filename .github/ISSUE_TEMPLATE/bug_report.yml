@@ -1,0 +1,38 @@
+name: Core bug report / コアの不具合報告
+description: A build failure or wrong behavior in the Rust core or its bindings. / Rust コアやバインディングの不具合
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Japanese are both welcome. / 日本語でもどうぞ。
+
+        Wrong results from encryption or key derivation, and suspected errors in KAT values, are security-relevant: [report them privately](https://github.com/ClipySi/clipy-si-core/security/advisories/new).
+        暗号や鍵導出の誤った結果、KAT の値の誤りは、上のリンクから非公開で報告してください。
+
+        This issue is public. Do not include real secrets. / この Issue は公開されます。本物の秘密情報は書かないでください。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect? / 起きたことと期待した動作
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 再現手順
+      description: Commands or a minimal code sample. / コマンドや最小のコード例。
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit / バージョンまたはコミット
+      placeholder: "v0.3.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and toolchain / OS とツールチェーン
+      placeholder: "macOS 15.5, output of rustc --version"
