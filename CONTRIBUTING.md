@@ -41,8 +41,9 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 cargo deny check          # advisories / licenses / bans / sources
 
-./build-xcframework.sh    # Swift bindings + XCFramework (macOS)
+./build-xcframework.sh    # Swift bindings + XCFramework (macOS + iOS)
 (cd bindings/swift/ClipySiCore && swift test)   # Swift KAT conformance
+./test-ios.sh             # the same KATs on an iOS simulator
 ```
 
 The toolchain is pinned by `rust-toolchain.toml`; rustup installs it on first

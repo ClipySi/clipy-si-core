@@ -5,13 +5,13 @@ import PackageDescription
 //
 // `ClipySiCoreFFI.xcframework` and `Sources/ClipySiCore/clipy_si_core_ffi.swift` are build
 // outputs of `../../../build-xcframework.sh`. The XCFramework is git-ignored; the generated
-// Swift glue is committed so consumers can test bindings from a fresh checkout. While this
-// repository is private, the macOS app consumes the core through a pinned git submodule. If the
-// repository becomes public, this package can switch to `binaryTarget(url:checksum:)` using the
-// release asset checksum.
+// Swift glue is committed so consumers can test bindings from a fresh checkout.
+//
+// アプリ側のリポジトリはこのパッケージを直接参照せず、Release アセットの XCFramework を
+// `binaryTarget(url:checksum:)` で取得する（INTERFACE.md を参照）。
 let package = Package(
     name: "ClipySiCore",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
         .library(name: "ClipySiCore", targets: ["ClipySiCore"])
     ],

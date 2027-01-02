@@ -59,7 +59,11 @@ To regenerate the Swift XCFramework and run Swift KAT conformance tests:
 ./build-xcframework.sh
 cd bindings/swift/ClipySiCore
 swift test
+cd - && ./test-ios.sh    # same KATs on an iOS simulator
 ```
+
+The XCFramework contains three slices: macOS (arm64 + x86_64), iOS device
+(arm64), and iOS simulator (arm64 + x86_64).
 
 `bindings/swift/ClipySiCore/ClipySiCoreFFI.xcframework` is generated output and
 must not be committed. The generated Swift glue in

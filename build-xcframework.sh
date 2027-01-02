@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Build the universal (arm64 + x86_64) ClipySiCore XCFramework and refresh the local
-# Swift package consumed by Clipy.xcodeproj during development (M8.2).
+# Build the ClipySiCore XCFramework and refresh the local Swift package consumed by
+# Clipy.xcodeproj during development (M8.2).
+#
+# スライスは 3 つ:
+#   macOS            arm64 + x86_64
+#   iOS 実機         arm64
+#   iOS シミュレータ arm64 + x86_64
 #
 #   ./build-xcframework.sh            # release build (default)
 #   PROFILE=dev ./build-xcframework.sh   # faster debug build for iteration
@@ -32,12 +37,26 @@ cargo build --locked $CARGO_PROFILE_FLAG -p clipy-si-core-ffi --target x86_64-ap
 ARM64_LIB="target/aarch64-apple-darwin/$PROFILE_PATH/$LIB"
 X86_64_LIB="target/x86_64-apple-darwin/$PROFILE_PATH/$LIB"
 
+echo "==> Building static libs ($PROFILE) for iOS device + simulator"
+# --lib: uniffi-bindgen はホストでしか使わないので、iOS 向けにはビルドしない。
+for IOS_TARGET in aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios; do
+  cargo build --locked $CARGO_PROFILE_FLAG -p clipy-si-core-ffi --lib --target "$IOS_TARGET"
+done
+
+IOS_LIB="target/aarch64-apple-ios/$PROFILE_PATH/$LIB"
+IOS_SIM_ARM64_LIB="target/aarch64-apple-ios-sim/$PROFILE_PATH/$LIB"
+IOS_SIM_X86_64_LIB="target/x86_64-apple-ios/$PROFILE_PATH/$LIB"
+
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 echo "==> lipo -> universal macOS static lib"
 mkdir -p "$WORK/macos"
 lipo -create "$ARM64_LIB" "$X86_64_LIB" -output "$WORK/macos/$LIB"
+
+echo "==> lipo -> universal iOS simulator static lib"
+mkdir -p "$WORK/ios-sim"
+lipo -create "$IOS_SIM_ARM64_LIB" "$IOS_SIM_X86_64_LIB" -output "$WORK/ios-sim/$LIB"
 
 echo "==> Generating Swift bindings (library mode)"
 # Use the just-built dylib for metadata extraction (host arch debug dylib is enough).
@@ -55,6 +74,8 @@ echo "==> Assembling ClipySiCoreFFI.xcframework"
 rm -rf "$PKG_DIR/ClipySiCoreFFI.xcframework"
 xcodebuild -create-xcframework \
   -library "$WORK/macos/$LIB" -headers "$WORK/headers" \
+  -library "$IOS_LIB" -headers "$WORK/headers" \
+  -library "$WORK/ios-sim/$LIB" -headers "$WORK/headers" \
   -output "$PKG_DIR/ClipySiCoreFFI.xcframework"
 
 # Copy the generated Swift glue LAST: with `set -e`, if the xcframework assembly above fails the

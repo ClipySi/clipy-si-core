@@ -49,5 +49,7 @@ jobs:
       - name: Swift KAT tests
         working-directory: bindings/swift/ClipySiCore
         run: swift test
+      - name: Swift KAT tests (iOS simulator)
+        run: ./test-ios.sh
       - name: Generated bindings are current
         run: git diff --exit-code
