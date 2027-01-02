@@ -76,6 +76,9 @@ jobs:
         working-directory: bindings/swift/ClipySiCore
         run: swift test
 
+      - name: Swift KAT tests (iOS simulator)
+        run: ./test-ios.sh
+
       - name: Generated bindings are current
         run: git diff --exit-code
 
@@ -111,7 +114,7 @@ jobs:
           | rustc | \`$(rustc --version)\` |
           | Xcode | \`$(xcodebuild -version | tr '\n' ' ')\` |
           | runner | \`${ImageOS:-macos-15} ${ImageVersion:-}\` |
-          | targets | \`aarch64-apple-darwin + x86_64-apple-darwin (universal)\` |
+          | targets | \`macOS: aarch64-apple-darwin + x86_64-apple-darwin; iOS: aarch64-apple-ios; iOS simulator: aarch64-apple-ios-sim + x86_64-apple-ios\` |
           | SwiftPM checksum | \`${SPM_CHECKSUM}\` |
           | sha256 | \`${SHA256}\` |
 

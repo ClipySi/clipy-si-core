@@ -44,7 +44,10 @@ Swift XCFramework の再生成と Swift KAT 適合テスト:
 ./build-xcframework.sh
 cd bindings/swift/ClipySiCore
 swift test
+cd - && ./test-ios.sh    # 同じ KAT を iOS シミュレータで実行
 ```
+
+XCFramework には macOS（arm64 + x86_64）、iOS 実機（arm64）、iOS シミュレータ（arm64 + x86_64）の 3 スライスが入ります。
 
 `bindings/swift/ClipySiCore/ClipySiCoreFFI.xcframework` は生成物でありコミットしません。生成 Swift グルー（`Sources/ClipySiCore/clipy_si_core_ffi.swift`）は**コミット対象**で、再ビルドしてツリーが汚れないことを CI が検査します。
 
